@@ -1,0 +1,81 @@
+# ==================================================================
+#  COMMANDES GIT : SYNTHÈSE (commandes.txt + logique-git.txt + gitStrazm.docx)
+# ==================================================================
+
+
+# ===== AIDE =====
+
+git add --help                                     # aide d'une commande (ici "add")
+
+
+# ===== CONFIGURATION (une seule fois par ordinateur) =====
+
+git config --global user.name "Glodie Tshimini"    # nom affiché dans les commits
+git config --global user.email "contact@tshimini.fr"   # email affiché dans les commits
+
+
+# ===== CRÉER / RELIER UN DÉPÔT =====
+
+git init                                           # transforme le dossier en projet Git
+git remote add origin <URL>                        # relie le dossier local au dépôt GitHub ("origin" = GitHub)
+git clone <URL>                                    # copie un dépôt GitHub existant sur l'ordinateur
+
+
+# ===== BRANCHES =====
+
+git branch nouvelleBranche                         # crée une branche (sans s'y placer)
+git switch nomBranche                              # se place sur une branche (ancien : git checkout nomBranche)
+git switch -c nouvelleBranche                      # crée la branche ET s'y place (ancien : git checkout -b)
+git branch -m ancienNom nouveauNom                 # renomme une branche (ex : git branch -m master main)
+git branch -a                                      # liste toutes les branches (* = celle où je suis)
+
+
+# ===== ENREGISTRER : add > commit > push =====
+
+git status                                         # où suis-je ? qu'est-ce qui a changé ?
+git add fichier.txt                                # working directory > stage (un fichier à la fois)
+git commit -m "feat: description"                  # stage > repository local, avec un message
+git push -u origin nomBranche                      # envoie la branche sur GitHub et mémorise le lien (-u)
+git push                                           # envoie les commits (une fois le lien mémorisé)
+
+
+# ===== RÉCUPÉRER DEPUIS GITHUB =====
+
+git fetch origin                                   # télécharge les modifications SANS fusionner
+git pull                                           # télécharge ET fusionne (pull = fetch + merge)
+git pull origin main                               # idem, en précisant la branche distante
+
+
+# ===== FUSIONNER =====
+
+git switch A                                       # 1. se placer sur la branche qui REÇOIT
+git merge B                                        # 2. fusionne la branche B dans A
+
+
+# ===== METTRE À JOUR UNE FEATURE AVEC REBASE =====
+
+git fetch origin                                   # récupère l'état de GitHub
+git rebase origin/main                             # rejoue la feature par-dessus main à jour
+git add index.html                                 # en cas de conflit : après l'avoir résolu dans le fichier
+git rebase --continue                              # reprend le rebase après résolution
+
+
+# ===== HISTORIQUE / DIFFÉRENCES =====
+
+git log                                            # historique complet des commits
+git log --oneline -5                               # les 5 derniers commits, une ligne chacun
+git diff idCommit1 idCommit2                       # différences entre 2 commits
+git blame monfichier.txt                           # qui a modifié chaque ligne, et quand
+
+
+# ===== NETTOYER APRÈS UN MERGE =====
+
+git branch -d feat/nom                             # supprime la branche locale (refuse si non fusionnée ; jamais -D)
+git push origin --delete feat/nom                  # supprime la branche sur GitHub
+git fetch --prune                                  # retire les branches fantômes de la liste
+
+
+# ===== ⚠ DANGEREUSES : savoir ce qu'on fait =====
+
+git push origin HugoR:main --force                 # écrase main sur GitHub avec la branche HugoR
+git reset --hard origin/main                       # efface tout le travail local non poussé, aligne sur GitHub
