@@ -40,9 +40,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="titre-modale-commit"
-                class="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-background p-6 shadow-xl"
+                class="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-6 text-slate-900 shadow-xl"
             >
-                <!-- En-tête : titre + bouton fermer -->
+               
                 <div class="mb-4 flex items-start justify-between gap-4">
                     <div>
                         <h2 id="titre-modale-commit" class="text-xl font-bold">
@@ -52,13 +52,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                             Convention « Conventional Commits » : un type, deux-points, une description courte.
                         </p>
                     </div>
+                                    
                     <button
                         type="button"
-                        class="rounded-md px-2 text-2xl leading-none text-muted-foreground hover:text-foreground"
+                        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
                         aria-label="Fermer"
+                        title="Fermer (Échap)"
                         @click="fermer"
                     >
-                        ×
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            class="size-5"
+                        >
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                        </svg>
                     </button>
                 </div>
 
