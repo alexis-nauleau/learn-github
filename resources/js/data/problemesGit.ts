@@ -107,18 +107,24 @@ export const problemesGit: Probleme[] = [
             { cmd: 'git remote -v', commentaire: 'affiche l’adresse actuelle' },
             { cmd: 'git remote set-url origin <URL>', commentaire: 'la remplace si elle est fausse' },
         ],
-    },
-    {
-        symptome: 'npm refuse de se lancer dans PowerShell',
-        message: 'l’exécution de scripts est désactivée sur ce système',
-        cause: 'Windows bloque par défaut les scripts PowerShell, dont npm.',
-        commandes: [{ cmd: 'Set-ExecutionPolicy -Scope CurrentUser RemoteSigned', commentaire: 'autorise les scripts locaux pour ton utilisateur (une seule fois)' }],
-    },
-    {
-        symptome: 'La page affiche une erreur sur un fichier .vue',
-        message: 'At least one <template> or <script> is required in a single file component',
-        cause: 'Le fichier a été créé mais il est vide : contenu non collé ou non enregistré.',
+    },    {
+        symptome: 'J’ai ouvert une pull request vers main au lieu de dev (pas encore fusionnée)',
+        cause: 'La base de la pull request était « main ». GitHub propose la branche par défaut du dépôt, souvent main.',
         commandes: [],
-        conseil: 'Ouvre le fichier, colle son contenu, puis Ctrl + S. Un point blanc sur l’onglet VS Code = fichier non enregistré.',
+        conseil: 'Sur GitHub, ouvre la pull request et clique « Close pull request ». Rien n’est arrivé dans main. Recrée-la ensuite avec base = dev.',
     },
+    {
+        symptome: 'J’ai fusionné une pull request dans main au lieu de dev',
+        message: 'Merged … into main (au lieu de dev)',
+        cause: 'main contient maintenant des commits que dev n’a peut-être pas. dev n’est plus la référence complète.',
+        commandes: [
+            { cmd: 'git switch main', commentaire: 'va sur main' },
+            { cmd: 'git pull', commentaire: 'récupère la fusion faite par erreur' },
+            { cmd: 'git switch dev', commentaire: 'revient sur dev' },
+            { cmd: 'git pull', commentaire: 'met dev à jour' },
+            { cmd: 'git log --oneline dev..main', commentaire: 'liste ce qui est dans main mais PAS dans dev' },
+        ],
+        conseil: 'Si la liste est vide : rien à faire. Sinon, sur GitHub : pull request base = dev ← compare = main, puis Merge. N’annule pas la fusion dans main (pas de revert ni de reset). Pour éviter la récidive : Settings > General > Default branch = dev.',
+    },
+
 ];
