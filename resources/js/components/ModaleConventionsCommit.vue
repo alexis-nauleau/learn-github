@@ -76,7 +76,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                     </button>
                 </div>
 
-                <!-- Tableau des types -->
                 <h3 class="mb-2 font-semibold">Les types</h3>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
@@ -88,7 +87,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Une ligne de tableau par type de commit -->
                             <tr v-for="t in typesCommit" :key="t.type" class="border-b last:border-0">
                                 <td class="py-2 pr-4">
                                     <span class="rounded bg-amber-100 px-2 py-0.5 font-mono text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
@@ -101,8 +99,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Variantes d'écriture -->
                 <h3 class="mt-6 mb-2 font-semibold">Les variantes d'écriture</h3>
                 <ul class="space-y-3 text-sm">
                     <li v-for="v in variantesCommit" :key="v.type">
@@ -111,7 +107,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
                         <code class="mt-1 block rounded bg-slate-900 px-3 py-1.5 text-xs text-emerald-400">{{ v.exemple }}</code>
                     </li>
                 </ul>
-
                 <p class="mt-6 text-xs text-muted-foreground">
                     Astuce : si tu hésites entre deux types, demande-toi « qu'est-ce que l'utilisateur verra de différent ? ».
                     Rien → chore, style, refactor ou docs. Une nouveauté → feat. Un bug en moins → fix.
