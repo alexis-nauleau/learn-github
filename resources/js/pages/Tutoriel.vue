@@ -1,17 +1,12 @@
 <script setup lang="ts">
-// =====================================================================
-//  Page "Tutoriel" : affichée sur l'URL /tutoriel
-//  (route déclarée dans routes/web.php).
-//  La page ne fait qu'assembler : un titre + le composant GitStepper
-//  à qui on donne la liste des étapes.
-// =====================================================================
 
-// Head : change le titre de l'onglet du navigateur
+
+
 import { Head } from '@inertiajs/vue3';
-// Le composant stepper (l'affichage)
 import GitStepper from '@/components/GitStepper.vue';
-// Les données (le contenu des étapes)
+import SectionCaAPlante from '@/components/SectionCaAPlante.vue';
 import { etapesGit } from '@/data/etapesGit';
+import { problemesGit } from '@/data/problemesGit';
 </script>
 
 <template>
@@ -28,5 +23,11 @@ import { etapesGit } from '@/data/etapesGit';
 
         <!-- :etapes="etapesGit" envoie la liste au composant (c'est sa "prop") -->
         <GitStepper :etapes="etapesGit" />
+
+
+        <hr class="my-12 border-slate-200 dark:border-slate-700" />
+
+        <!-- La section des erreurs fréquentes -->
+        <SectionCaAPlante :problemes="problemesGit" />
     </main>
 </template>
