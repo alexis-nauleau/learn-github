@@ -1,10 +1,37 @@
 <script setup lang="ts">
-import type { Probleme } from '@/data/problemesGit';
 
-// La liste des problèmes est envoyée par la page parente.
-defineProps<{
-    problemes: Probleme[];
-}>();
+import { computed } from 'vue';
+import type { Probleme } from '@/data/problemesGit';
+import { correspond } from '@/lib/recherche';
+
+// La liste des problèmes et la recherche sont envoyées par la page parente.
+const props = withDefaults(
+    defineProps<{
+        problemes: Probleme[];
+        recherche?: string;
+    }>(),
+    { recherche: '' },
+);
+
+// Les problèmes qui contiennent le texte recherché (tous si la recherche est vide)
+const problemesVisibles = computed(() =>
+    props.problemes.filter((p) =>
+        correspond(
+            [
+                p.symptome,
+                p.message,
+                p.cause,
+                p.conseil,
+                ...p.commandes.map((c) => c.cmd),
+                ...p.commandes.map((c) => c.commentaire),
+            ],
+            props.recherche,
+        ),
+    ),
+);
+
+// true quand une recherche est en cours (sert à ouvrir les accordéons trouvés)
+const enRecherche = computed(() => props.recherche.trim() !== '');
 </script>
 
 <template>
@@ -15,14 +42,20 @@ defineProps<{
             Clique sur un problème pour voir la solution.
         </p>
 
-        <div class="space-y-3">
+        <!-- Message si la recherche ne trouve aucun problème -->
+        <p v-if="problemesVisibles.length === 0" class="text-sm text-slate-500">
+            Aucune erreur ne correspond à « {{ recherche }} ».
+        </p>
+
+        <div v-else class="space-y-3">
            
             <details
-                v-for="probleme in problemes"
+                v-for="probleme in problemesVisibles"
                 :key="probleme.symptome"
+                :open="enRecherche"
                 class="group rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
             >
-                >
+                <!-- Le titre cliquable. "group-open:" applique un style quand <details> est ouvert. -->
                 <summary
                     class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-medium text-slate-900 dark:text-slate-100"
                 >
@@ -31,9 +64,7 @@ defineProps<{
                     <span class="text-slate-400 transition group-open:rotate-90">▶</span>
                 </summary>
 
-                <!-- Le contenu, visible seulement quand l'accordéon est ouvert -->
                 <div class="space-y-3 border-t border-slate-200 p-4 text-sm dark:border-slate-700">
-                    <!-- Message d'erreur exact (seulement s'il existe) -->
                     <code
                         v-if="probleme.message"
                         class="block rounded bg-red-50 px-3 py-2 font-mono text-xs text-red-700 dark:bg-red-950/40 dark:text-red-300"
@@ -45,7 +76,7 @@ defineProps<{
                         <strong>Cause :</strong> {{ probleme.cause }}
                     </p>
 
-                    
+                    <!-- Bloc "terminal" : même présentation que dans le stepper -->
                     <div
                         v-if="probleme.commandes.length > 0"
                         class="overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-sm"
@@ -58,7 +89,7 @@ defineProps<{
                         </div>
                     </div>
 
-                   
+                    <!-- Conseil ou mise en garde (seulement s'il existe) -->
                     <p
                         v-if="probleme.conseil"
                         class="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
