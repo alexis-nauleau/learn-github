@@ -1,9 +1,4 @@
-// =====================================================================
-//  DONNÉES DU TUTORIEL GIT / GITHUB
-//  Ce fichier ne contient QUE du contenu (pas d'affichage).
-//  Pour ajouter / modifier une étape, c'est ici qu'on travaille :
-//  le composant GitStepper.vue se met à jour tout seul.
-// =====================================================================
+
 
 // Une ligne de commande : la commande à taper + son explication.
 export type Commande = {
@@ -18,6 +13,7 @@ export type Etape = {
     description: string; // explication en une ou deux phrases
     commandes: Commande[]; // liste des commandes (peut être vide)
     navigateur?: string[]; // actions à faire sur github.com (optionnel, d'où le "?")
+    conventionsCommit?: boolean; // true = affiche le bouton "Toutes les façons d'écrire un commit"
 };
 
 // La liste ordonnée des étapes : de la liaison VS Code ↔ GitHub
@@ -75,8 +71,9 @@ export const etapesGit: Etape[] = [
     {
         titre: 'Premier commit',
         phase: 'Premier envoi',
+        conventionsCommit: true,
         description:
-            'add : working directory → stage. commit : stage → historique local.',
+            'Ajoute le fichier puis envoies le.',
         commandes: [
             { cmd: 'git add .', commentaire: 'ajoute tout le projet (premier commit uniquement)' },
             { cmd: 'git commit -m "chore: projet initial"', commentaire: 'enregistre dans l’historique avec un message' },
@@ -166,4 +163,32 @@ export const etapesGit: Etape[] = [
             'Refuser « Delete branch » : dev est permanente',
         ],
     },
+];
+
+export type TypeCommit = {
+    type: string; 
+    role: string; 
+    exemple: string; 
+};
+
+export const typesCommit: TypeCommit[] = [
+    { type: 'feat', role: 'Nouvelle fonctionnalité visible par l’utilisateur', exemple: 'feat: ajout du stepper git' },
+    { type: 'fix', role: 'Correction d’un bug', exemple: 'fix: le bouton suivant ne réagissait plus' },
+    { type: 'docs', role: 'Documentation uniquement (README, commentaires)', exemple: 'docs: ajout du README' },
+    { type: 'style', role: 'Mise en forme du code sans changer son comportement (espaces, indentation, ;)', exemple: 'style: indentation de GitStepper.vue' },
+    { type: 'refactor', role: 'Réorganisation du code sans nouvelle fonction ni correction de bug', exemple: 'refactor: données des étapes déplacées dans un fichier' },
+    { type: 'perf', role: 'Amélioration des performances', exemple: 'perf: chargement différé des icônes' },
+    { type: 'test', role: 'Ajout ou modification de tests', exemple: 'test: test de la page tutoriel' },
+    { type: 'build', role: 'Dépendances et outils de build (npm, composer, vite)', exemple: 'build: installation de lucide' },
+    { type: 'ci', role: 'Intégration continue (fichiers .github/workflows)', exemple: 'ci: lancement des tests à chaque push' },
+    { type: 'chore', role: 'Tâche technique qui ne touche ni le code de l’app ni les tests (config…)', exemple: 'chore: ouverture automatique du navigateur' },
+    { type: 'revert', role: 'Annulation d’un commit précédent', exemple: 'revert: annule "feat: ajout du stepper git"' },
+];
+
+
+export const variantesCommit: TypeCommit[] = [
+    { type: 'type: description', role: 'Forme de base (description courte, au présent, sans point final)', exemple: 'feat: ajout du stepper git' },
+    { type: 'type(portée): …', role: 'Portée = la partie du projet concernée, entre parenthèses', exemple: 'fix(stepper): alignement des commentaires' },
+    { type: 'type!: …', role: '« ! » = changement cassant (ce qui marchait avant ne marche plus pareil)', exemple: 'feat!: la route /tutoriel devient /' },
+    { type: '-m "…" -m "…"', role: 'Un 2e -m ajoute un paragraphe de détails sous le titre', exemple: 'git commit -m "fix: copie" -m "Le presse-papiers échouait en http"' },
 ];
