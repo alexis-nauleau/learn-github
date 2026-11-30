@@ -27,11 +27,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
 </script>
 
 <template>
-    <!-- Teleport : place la modale à la fin du <body>, au-dessus de tout le reste -->
-    <Teleport to="body">
-        <!-- Fond sombre. @click.self = ferme seulement si on clique sur le fond, pas sur la fenêtre -->
+  
+    <Teleport  v-if="ouverte" to="body">
+        
         <div
-            v-if="ouverte"
+           
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
             @click.self="fermer"
         >
